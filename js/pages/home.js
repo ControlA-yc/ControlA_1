@@ -1,11 +1,4 @@
-function greeting(){
-  const h = new Date().getHours();
-  if (h < 6) return '늦은 밤이에요';
-  if (h < 11) return '좋은 아침이에요';
-  if (h < 14) return '점심 맛있게 드세요';
-  if (h < 18) return '오후도 힘내요';
-  return '오늘 하루 수고했어요';
-}
+
 
 function heroHTML(){
   const t = activeTimetable();
