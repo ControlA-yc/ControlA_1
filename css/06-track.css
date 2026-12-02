@@ -1,0 +1,31 @@
+/* css/06-track.css — 트랙반 (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+  .trk-head{padding:18px 18px 0}
+  .trk-head h3{margin:0;font-size:18px;font-weight:800;color:var(--head);letter-spacing:-.02em}
+  .trk-head .org{font-size:12px;color:var(--muted);margin-top:4px}
+  .trk-meta{display:flex;flex-direction:column;gap:0;padding:12px 18px 0}
+  .trk-meta .mr{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+  .trk-meta .mr b{min-width:60px;font-size:11.5px;color:var(--muted);font-weight:700}
+  .trk-sec{padding:18px 18px 0}
+  .trk-sec h4{margin:0 0 6px;font-size:11.5px;font-weight:800;color:var(--accent-text);letter-spacing:.06em}
+  .trk-sec h4.nv{color:var(--head)}
+  .trk-sem{padding:9px 0;border-bottom:1px solid var(--line)}
+  .trk-sem b{font-size:12px;color:var(--head)}
+  .trk-sem ul{margin:5px 0 0;padding-left:16px}
+  .trk-sem li{font-size:12.5px;color:var(--v7ink);line-height:1.6;margin-bottom:2px}
+  .trk-how{padding:0 18px;margin:0;padding-left:34px}
+  .trk-how li{font-size:12.5px;line-height:1.65;color:var(--v7ink);margin-bottom:4px}
+  /* v41-5 — 모집 상태(마감·모집 중·모집 예정) · 전체 요약 · 추가 공고 동선 */
+  .trk-sum{padding:12px 18px 0;font-size:11.5px;color:var(--muted);line-height:1.6;letter-spacing:-.01em}
+  .trk-state{display:flex;gap:9px;align-items:flex-start;padding:12px 18px 0}
+  .trk-state .dd{flex:none;margin-top:1px}
+  .trk-state .t{min-width:0;font-size:12.5px;font-weight:800;color:var(--head);line-height:1.5;letter-spacing:-.01em}
+  .trk-state .s{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.5}
+  .trk-ask{padding:12px 18px 0}
+  .trk-ask .n{font-size:11.5px;color:var(--v7ink);line-height:1.6;letter-spacing:-.01em}
+  .trk-ask .b{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .trk-ask .b button,.trk-ask .b a{display:inline-flex;align-items:center;height:34px;padding:0 12px;border:0;border-radius:10px;background:var(--s2);color:var(--head);font-family:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;letter-spacing:-.01em}
+  .trk-apply-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:5px}
+  .trk-apply-h .cy{font-size:11.5px;font-weight:800;color:var(--head)}
+  .trk-apply-note{margin-top:6px;font-size:11.5px;color:var(--v7ink);line-height:1.55}
+
+  /* 시트 */

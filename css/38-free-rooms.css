@@ -1,0 +1,18 @@
+/* css/38-free-rooms.css — v41-11 빈 강의실: 시험 기간 안내 (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+/* ===== v41-11 (2026-11-29) — 빈 강의실 찾기: 시험 기간 안내
+   ① 빈 강의실은 정규 개설강좌 시간표만 보므로, 시험이 치러지는 기간에는 목록이 실제와 달라진다
+      → 학사일정 원문에 들어온 중간·기말고사(보강) 기간이면 시트 맨 위에 앰버 카드 하나
+   ② 시험 기간이 14일 안으로 다가오면 배경 없는 한 줄 예고(.soon)만
+   ③ 색은 라이트·다크 토큰(--warm1·--linewarm·--amber-text)만 써서 양쪽 대비를 유지한다 */
+.v411-exm{background:var(--warm1);border:1px solid var(--linewarm);border-radius:12px;padding:11px 13px;margin:0 0 10px}
+.v411-exm-h{display:flex;align-items:flex-start;gap:8px}
+.v411-exm-t{flex:1;min-width:0;font-size:13px;font-weight:800;color:var(--amber-text);line-height:1.42;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+.v411-exm-dd{flex:none;font-size:10.5px;font-weight:800;color:var(--amber-text);background:var(--card);border:1px solid var(--linewarm);border-radius:999px;padding:2px 7px;white-space:nowrap;line-height:1.4}
+.v411-exm-b{font-size:12px;line-height:1.62;color:var(--v7ink);padding-top:5px;word-break:keep-all;overflow-wrap:break-word}
+.v411-exm-s{font-size:11px;line-height:1.5;color:var(--v7sub);padding-top:5px;word-break:keep-all;overflow-wrap:break-word}
+.v411-exm.soon{background:none;border:0;border-radius:0;padding:0 0 9px;margin:0}
+.v411-exm.soon .v411-exm-h{justify-content:flex-start;gap:7px}
+.v411-exm.soon .v411-exm-t{flex:none;font-size:12px}
+.v411-exm.soon .v411-exm-dd{flex:none;padding-top:2px}
+.v411-exm.soon .v411-exm-b{font-size:11.5px;color:var(--v7sub);padding-top:2px}
+.v411-exm.soon .v411-exm-dd{background:none;border-color:transparent;padding:2px 0}

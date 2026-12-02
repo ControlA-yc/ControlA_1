@@ -1,0 +1,38 @@
+/* css/32-lms-files-v37.css — v37 LMS 자료실 파일 버튼 (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+/* ===== v37 (2026-11-28) — LMS 자료실 파일 바로 열기 · 라이트 칸 구분 =====
+   ① 사용자 #29970 — 자료실 파일 [열기]·[↓] 와 폴더 안 파일 버튼
+   ② 사용자 #29990 "다크모드는 칸이 구분되어 보이는데 라이트 모드는 구분이 희미하게 보임"
+      다크의 색감은 그대로 두고, 라이트에서만 흰 면 + 1px 경계(#e2e8f0)로 칸을 또렷하게 나눈다. */
+:root{
+  --hairline:#e2e8f0;        /* 라이트: 흰 면의 1px 경계 */
+  --hairline2:#d3dce8;       /* 조금 더 또렷한 경계(입력·날씨 칩) */
+  --tileline:#d9e2ee;        /* 퀵메뉴 아이콘 타일 경계 */
+  --tilebg2:#e9eef7;         /* 퀵메뉴 아이콘 타일 면(라이트) */
+  --surface:#ffffff;         /* 회색 배경 위에 놓는 흰 면 */
+  --surface-shadow:0 1px 2px rgba(15,23,42,.05);
+}
+html[data-theme="dark"]{ --hairline:transparent; --hairline2:var(--v7line); --tileline:transparent; --tilebg2:var(--tilebg); --surface:var(--wcard); --surface-shadow:none; }
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){ --hairline:transparent; --hairline2:var(--v7line); --tileline:transparent; --tilebg2:var(--tilebg); --surface:var(--wcard); --surface-shadow:none; }
+}
+/* ① 자료실 파일 버튼 */
+.lmsf-btns{display:flex;gap:6px;flex:none;align-items:center}
+.lmsf-btns .pill{padding:0 10px}
+.lmsf-subwrap{padding:0 0 9px 12px}
+.lmsf-sub{display:flex;align-items:center;gap:8px;padding:4px 0}
+.lmsf-sub .n{flex:1;min-width:0;font-size:12px;line-height:1.45;color:var(--v7ink);word-break:break-all}
+.lmsf-err{color:var(--red-text)}
+.lmsf-err a{color:var(--red-text);text-decoration:underline;text-underline-offset:2px;font-weight:700}
+/* ② 라이트 칸 구분 — 다크에서는 위 토큰이 '투명/기존색'이라 그대로다 */
+.v30-qico{background:var(--tilebg2);box-shadow:inset 0 0 0 1px var(--tileline)}
+.v30-w{background:var(--surface);border:1px solid var(--hairline);box-shadow:var(--surface-shadow)}
+.v30-mini .d{background:var(--surface);border:1px solid var(--hairline)}
+.v30-mini .d.today{border-color:var(--v7line2);box-shadow:var(--surface-shadow)}
+.v30-top #homeWx > div{border-color:var(--hairline2) !important}
+.v7-card{background:var(--surface);border:1px solid var(--hairline);box-shadow:var(--surface-shadow)}
+html[data-theme="dark"] .v7-card{background:var(--wcard);border:0;box-shadow:none}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]) .v7-card{background:var(--wcard);border:0;box-shadow:none}
+}
+.card{border-color:var(--hairline)}
+.search input,.selector select,.acc input,.v7-card input:not([type="checkbox"]):not([type="radio"]),.v7-card select,.v7-card textarea{box-shadow:inset 0 0 0 1px var(--hairline)}

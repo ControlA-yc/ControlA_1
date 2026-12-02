@@ -1,0 +1,70 @@
+/* css/22-home-v30.css — v30 홈(퀵메뉴·위젯·미니 시간표·1단 목록) (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+/* v30 — 홈: 인사·날씨 · 퀵메뉴 · 요약 위젯 · 파스텔 미니 시간표 · 1단 목록 */
+.v30-top{display:flex;align-items:center;gap:8px;padding:12px 16px 0}
+.v30-hello{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--v7muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.v30-top #homeWx{flex:none;max-width:56%;min-width:0}
+.v30-top #homeWx > div{padding:4px 8px !important;border-radius:8px !important}
+.v30-top #homeWx span{font-size:11px !important}
+.v30-qstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:14px 8px 2px}
+.v30-qtile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;background:none;border:0;font-family:inherit;font-size:11px;font-weight:700;color:var(--v7ink);cursor:pointer;min-height:64px}
+.v30-qtile .lb{display:block;white-space:nowrap;letter-spacing:-.02em}
+.v30-qico{width:46px;height:46px;border-radius:15px;background:var(--tilebg);display:flex;align-items:center;justify-content:center}
+.v30-qico svg{width:23px;height:23px;fill:none;stroke:var(--head);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.v30-qtile.q1 .v30-qico svg{stroke:var(--q1)}
+.v30-qtile.q2 .v30-qico svg{stroke:var(--q2)}
+.v30-qtile.q3 .v30-qico svg{stroke:var(--q3)}
+.v30-qtile.q4 .v30-qico svg{stroke:var(--q4)}
+.v30-qtile.q5 .v30-qico svg{stroke:var(--q5)}
+.v30-qtile.q6 .v30-qico svg{stroke:var(--q6)}
+.v30-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:18px 16px 10px}
+.v30-h h2{margin:0;font-size:16.5px;font-weight:800;color:var(--v7ink);letter-spacing:-.03em}
+.v30-h h2 span{font-size:12px;font-weight:700;color:var(--v7sub);letter-spacing:-.01em;margin-left:5px}
+.v30-h .r{background:none;border:0;padding:0;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--v7muted);cursor:pointer;letter-spacing:-.01em}
+.v30-sum{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 16px}
+.v30-w{display:flex;flex-direction:column;gap:2px;min-width:0;min-height:112px;padding:12px 13px;border:0;border-radius:13px;background:var(--wcard);font-family:inherit;text-align:left;color:var(--v7ink);cursor:pointer}
+.v30-w .k{font-size:11px;font-weight:700;color:var(--v7muted);letter-spacing:-.02em;line-height:1.3}
+.v30-w .k.hot{color:var(--red-text);font-weight:800}
+.v30-w .k.live{color:var(--amber-text);font-weight:800}
+.v30-w .t{font-size:15.5px;font-weight:800;color:var(--v7ink);letter-spacing:-.03em;line-height:1.3;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v30-w .m{font-size:11.5px;font-weight:600;color:var(--v7muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.v30-w .m b{color:var(--v7ink);font-weight:800}
+.v30-mini{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:9px 16px 0}
+.v30-mini .d{display:flex;flex-direction:column;gap:4px;padding:7px 5px 8px;border-radius:11px;background:var(--wcard);border:1px solid transparent;min-height:84px;cursor:pointer}
+.v30-mini .d.today{border-color:var(--v7line2)}
+.v30-mini .d .w{font-size:10.5px;font-weight:800;color:var(--v7sub);text-align:center;padding-bottom:1px}
+.v30-mini .b{padding:3px 2px;border-radius:6px;font-size:9.5px;font-weight:800;line-height:1.25;text-align:center;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:keep-all}
+.v30-mini .b.more{background:none;color:var(--v7sub);font-weight:700;padding:1px 0}
+.v30-mini .t1{background:var(--tt1bg);color:var(--tt1ink)}
+.v30-mini .t2{background:var(--tt2bg);color:var(--tt2ink)}
+.v30-mini .t3{background:var(--tt3bg);color:var(--tt3ink)}
+.v30-mini .t4{background:var(--tt4bg);color:var(--tt4ink)}
+.v30-mini .t5{background:var(--tt5bg);color:var(--tt5ink)}
+.v30-mini .t6{background:var(--tt6bg);color:var(--tt6ink)}
+.v30-mini .t7{background:var(--tt7bg);color:var(--tt7ink)}
+.v30-mini .t8{background:var(--tt8bg);color:var(--tt8ink)}
+.v30-mini .t9{background:var(--tt9bg);color:var(--tt9ink)}
+.v30-mini .t10{background:var(--tt10bg);color:var(--tt10ink)}
+/* v33 — 홈 미니 시간표 개인 일정도 일반 과목 알약(.t1~.t10)과 똑같은 모양:
+   왼쪽 포인트 선 없음 · 같은 여백/가운데 정렬 · 종류별 파스텔 배경에 어울리는 글자색. */
+.v30-mini .b.p{background:var(--persownbg);color:var(--persownink)}
+.v30-mini .b.p.pwork{background:var(--persworkbg);color:var(--persworkink)}
+.v30-mini .b.p.pclub{background:var(--persclubbg);color:var(--persclubink)}
+.v30-mini .b.p.ppart{background:var(--perspartbg);color:var(--perspartink)}
+.v30-ex{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:9px 16px 0}
+.v30-ex .n{flex:1 1 100%;font-size:11.5px;font-weight:700;color:var(--v7sub);line-height:1.45;letter-spacing:-.01em}
+.v30-sep{height:8px;background:var(--s3);margin-top:20px}
+.v30-list{padding:0 16px}
+.v30-row{display:flex;align-items:center;gap:9px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--v7line);background:none;font-family:inherit;text-align:left;color:var(--v7ink);cursor:pointer;min-height:44px}
+.v30-list .v30-row:first-child{border-top:0}
+.v30-row .t{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:var(--v7ink);line-height:1.4;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v30-row .ddx{flex:none;font-size:10.5px;font-weight:800;color:var(--red-text);background:var(--redbg);border-radius:5px;padding:2px 6px;line-height:1.35;font-variant-numeric:tabular-nums}
+.v30-row .ddx.op{color:var(--v7sub);background:var(--s2);font-weight:700}
+.v30-row .dt{flex:none;font-size:11px;font-weight:600;color:var(--v7sub);font-variant-numeric:tabular-nums}
+.v30-row .lb{flex:none;width:30px;font-size:11.5px;font-weight:800;color:var(--amber-text)}
+.v30-row .menu{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--v7ink);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v30-row .tm{flex:none;font-size:10.5px;font-weight:700;color:var(--v7sub);font-variant-numeric:tabular-nums}
+.v30-empty{padding:14px 2px 16px;font-size:12.5px;color:var(--v7muted);line-height:1.55}
+.v30-stamp{font-size:11px;color:var(--v7sub);line-height:1.5;padding:7px 2px 0}
+.v30-stamp b{color:var(--v7ink);font-weight:700}
+.v30-cache{display:inline-block;font-size:10px;font-weight:800;color:var(--amber-text);border:1px solid var(--linewarm);background:var(--warm1);border-radius:4px;padding:0 5px;line-height:1.6;letter-spacing:-.01em;vertical-align:1px;margin-left:4px}
+.v30-cta{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 2px}

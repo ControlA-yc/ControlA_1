@@ -1,0 +1,19 @@
+/* css/34-student-card.css — v41-8 모바일 학생증 (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+/* ===== v41-8 (2026-11-29) — 모바일 학생증 화면
+   ① 바코드 띠는 테마와 상관없이 늘 순수 흰 바탕(#ffffff) — 다크모드에서도 판독기가 읽는다
+   ② 좌우 여백(Quiet Zone)은 바코드 SVG 안에 눈금 단위로 넣어 화면 폭이 달라져도 비율이 유지된다
+   ③ v41-16(사용자 #33067) — [밝게 보기] 토글을 뺐다. 처음부터 바코드를 크게(96px) 띄우므로
+      밝기 안내·흰 카드 전환 버튼이 필요 없다. */
+.idc-card{--idc-bg:var(--v7card);--idc-ink:var(--v7ink);--idc-sub:var(--v7sub);--idc-line:var(--v7line);--idc-plate:#d9dde5;
+  background:var(--idc-bg);border:1px solid var(--idc-line);border-radius:var(--v7radius);padding:14px 14px 12px;color:var(--idc-ink)}
+.idc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.idc-brand{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--idc-sub)}
+.idc-clock{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--idc-sub)}
+.idc-name{font-size:14px;font-weight:800;letter-spacing:-.01em;padding-top:3px}
+.idc-dept{font-size:11.5px;font-weight:600;color:var(--idc-sub);padding-top:2px}
+.idc-num{font-size:25px;font-weight:800;letter-spacing:.03em;line-height:1.15;font-variant-numeric:tabular-nums;padding:7px 0 9px}
+.idc-bc{background:#ffffff;border:1px solid var(--idc-plate);border-radius:8px;padding:12px 14px}
+.idc-bc svg{display:block;width:100%;height:96px;fill:#000;shape-rendering:crispEdges}
+.idc-btns{display:flex;gap:8px;justify-content:center;padding-top:12px}
+.idc-note{font-size:11.5px;line-height:1.6;color:var(--idc-sub);padding-top:8px;word-break:keep-all;overflow-wrap:break-word}
+.idc-note.warn{font-weight:700;color:var(--idc-ink)}

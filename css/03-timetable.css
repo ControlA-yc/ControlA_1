@@ -1,0 +1,57 @@
+/* css/03-timetable.css — 시간표 표·개인 일정 칸 (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+  .tt-meta{padding:11px 18px 0;font-size:11.5px;color:var(--muted);letter-spacing:-.01em}
+  .tt-head{padding:24px 18px 0}
+  .tt-head .kicker{font-size:11.5px;font-weight:800;color:var(--accent-text);letter-spacing:.02em}
+  .tt-head h3{margin:7px 0 0;font-size:22px;font-weight:800;color:var(--head);letter-spacing:-.03em}
+  .tt-head .sub{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.62}
+  .trk-src{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .kwchips.secs{padding-top:10px}
+  .ttseg{display:flex;gap:20px;padding:14px 18px 0;border-bottom:1px solid var(--line)}
+  .ttseg button{
+    background:none;border:0;padding:0 0 10px;font-family:inherit;font-size:13.5px;font-weight:700;
+    color:var(--v7sub);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:-.01em;
+  }
+  .ttseg button.on{color:var(--head);border-bottom-color:var(--head)}
+  .toolbar{display:flex;justify-content:flex-end;gap:7px;padding:10px 18px 0}
+  /* 표 바로 위 추가 란 */
+  .tt-add{margin:12px 18px 0;border:1px solid var(--line2);border-radius:2px;background:var(--s1);padding:9px 11px 10px}
+  .tt-add-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .tt-add-h{font-size:10.5px;font-weight:800;color:var(--head);letter-spacing:.06em}
+  .tt-add-btns{display:flex;gap:7px;margin-top:8px}
+  .tt-add-btns .btn{flex:1 1 0;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tt-add-note{font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:-.01em}
+  .tt{margin:12px 18px 0;display:grid;grid-template-columns:26px repeat(5,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+  .tt .th{background:var(--card);font-size:11px;font-weight:800;color:var(--head);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2)}
+  .tt .th.p{font-size:10px;font-weight:700;color:var(--muted)}
+  .tt .pc{font-size:9px;color:var(--muted);text-align:center;line-height:1.1;padding-top:4px;border-bottom:1px solid var(--line);border-right:1px solid var(--line2);background:var(--s1)}
+  .tt .pc b{display:block;font-size:10px;color:var(--v7ink);font-weight:800}
+  .tt .cell{border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-height:38px;min-width:0;padding:3px 3px 2px;display:flex;flex-direction:column;overflow:hidden}
+  .tt .cell.has{background:var(--s1);cursor:pointer}
+  .tt .cell.has:active{background:var(--s3)}
+  .tt .cell .n{font-size:9.5px;font-weight:800;color:var(--head);line-height:1.3;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:break-word}
+  .tt .cell .r{font-size:8.5px;color:var(--muted);line-height:1.15}
+  .tt .cell .p{display:none}
+  .tt .cell.add{background:var(--redbg)}
+  .tt .cell.add .n{color:var(--accent-text)}
+
+  /* 개인 일정(국가근로·동아리·알바·개인) — 수업과 다른 톤 */
+  .pk{display:inline-block;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.01em;color:var(--tealink);background:var(--greenbg2);border-radius:2px;padding:1px 4px;margin-right:4px;vertical-align:1px;line-height:1.35}
+  .tt .cell.pers{background:var(--greenbg2);box-shadow:inset 2px 0 0 var(--tealink);cursor:pointer}
+  .tt .cell.pers .n{color:var(--tealink)}
+  .tt .cell.pers .pk{display:block;font-size:8px;padding:0;margin:0 0 1px;background:none;color:var(--tealink);line-height:1.2}
+  .tt .cell.pers.club{background:var(--indigobg);box-shadow:inset 2px 0 0 var(--indigoink)}
+  .tt .cell.pers.club .n{color:var(--indigoink)}
+  .tt .cell.pers.club .pk{color:var(--indigoink)}
+  .tt .cell.pers.part{background:var(--warm2);box-shadow:inset 2px 0 0 #b45309}
+  .tt .cell.pers.part .n{color:var(--amberink)}
+  .tt .cell.pers.part .pk{color:#b45309}
+  .tt .cell .n.pn{color:var(--tealink)}
+  .tt .cell.pers.club .n.pn{color:var(--indigoink)}
+  .tt .cell.pers.part .n.pn{color:var(--amberink)}
+  .tt-legend .pers{background:var(--greenbg2);border:1px solid var(--linegreen)}
+  .tl-row.pers{background:var(--s1)}
+  .tl-row.pers .nm{color:var(--tealink)}
+  .tl-row.pers.past .nm{color:var(--v7sub)}
+  .tl-row .nm .pk{font-size:9px;padding:0 3px}
+
+  /* 비교과·공지 공통 칩 */

@@ -1,0 +1,55 @@
+/* css/21-theme-v30.css — v30 색 토큰과 폼 요소 가시성 (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+/* ============================================================
+   v30 — 홈 UI(에브리타임 스타일) · 라이트/다크 가시성 · 기기 캐시 표시
+   · 사용자 확정: UI 2안(에브리타임 스타일) · 라이트에서 안 보이던 폼 요소 · 불러오기 속도
+   · 파스텔·아이콘 타일·구분선은 모두 색 토큰으로 두어 라이트/다크 양쪽에서 대비가 서게 한다.
+   ============================================================ */
+:root{
+  --tilebg:#eef1f6;      /* 퀵메뉴 아이콘 타일 */
+  --wcard:#f2f4f8;       /* 요약 위젯(테두리 없는 회색 면) */
+  --sep:#e7eaf0;         /* 8px 섹션 구분선 */
+  --q1:#2563eb; --q2:#0f766e; --q3:#b45309; --q4:#c2410c; --q5:#7048c8; --q6:#0e7490;
+  --tt1bg:#e7efff; --tt1ink:#1d4ed8;   /* 파랑 */
+  --tt2bg:#e4f6ec; --tt2ink:#0f7a52;   /* 초록 */
+  --tt3bg:#f0e9ff; --tt3ink:#5b21b6;   /* 보라 */
+  --tt4bg:#fdf0db; --tt4ink:#8a4b06;   /* 호박 */
+  --tt5bg:#ffe8ed; --tt5ink:#b31f36;   /* 장미 */
+  --tt6bg:#ddf4f6; --tt6ink:#0a6a6a;   /* 청록 */
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){
+    --tilebg:#1c2530; --wcard:#18212b; --sep:#1b2431;
+    --q1:#8ab2ff; --q2:#6fe0b0; --q3:#f0b46a; --q4:#ffab84; --q5:#c0a8ff; --q6:#7fd8e2;
+    --tt1bg:#182a4a; --tt1ink:#a8c6ff;
+    --tt2bg:#12291f; --tt2ink:#7fe4b6;
+    --tt3bg:#221b45; --tt3ink:#c0b0ff;
+    --tt4bg:#2b2318; --tt4ink:#f4c78a;
+    --tt5bg:#2e171c; --tt5ink:#ff9f9f;
+    --tt6bg:#0d2929; --tt6ink:#74e0d4;
+  }
+}
+html[data-theme="dark"]{
+  --tilebg:#1c2530; --wcard:#18212b; --sep:#1b2431;
+  --q1:#8ab2ff; --q2:#6fe0b0; --q3:#f0b46a; --q4:#ffab84; --q5:#c0a8ff; --q6:#7fd8e2;
+  --tt1bg:#182a4a; --tt1ink:#a8c6ff;
+  --tt2bg:#12291f; --tt2ink:#7fe4b6;
+  --tt3bg:#221b45; --tt3ink:#c0b0ff;
+  --tt4bg:#2b2318; --tt4ink:#f4c78a;
+  --tt5bg:#2e171c; --tt5ink:#ff9f9f;
+  --tt6bg:#0d2929; --tt6ink:#74e0d4;
+}
+
+/* v30 — 폼 요소 전수 가시성: select·input의 글자색을 토큰으로 고정한다.
+   (라이트에서 #mileageTerm이 흰 빈 칸으로 보이던 문제: 색 지정 없음 + 빈 학기 값이 선택됨) */
+input, select, textarea{ color:var(--v7ink); background-color:var(--card); }
+select{ color:var(--v7ink); -webkit-text-fill-color:var(--v7ink); background-color:var(--card); text-overflow:ellipsis; }
+select option, select optgroup{ background-color:var(--card); color:var(--v7ink); }
+input::placeholder, textarea::placeholder{ color:var(--v7sub); -webkit-text-fill-color:var(--v7sub); opacity:1; }
+input:disabled, select:disabled, textarea:disabled{ color:var(--v7muted); -webkit-text-fill-color:var(--v7muted); background-color:var(--s2); opacity:1; }
+input[type="date"], input[type="time"], input[type="datetime-local"]{ color-scheme:inherit; }
+/* 버튼·칩은 어느 모드에서도 제목색(또는 흰 글자)으로 읽히게 한다 */
+.pill, .btn.line, .btn.ghost, .seg button, .seg-line button, .bday button, .att-days button,
+.kwchips button, .acct-chip, .classchip, .clspick, .m-row, .quicks button{ color:var(--head); }
+.seg button.on{ color:var(--head); }
+.seg-line button.on, .bday button.on, .att-days button.on,
+.kwchips button.on, .pill.dark, .btn{ color:var(--solidink); }

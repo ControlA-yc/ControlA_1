@@ -1,0 +1,58 @@
+/* css/20-press-feedback.css — 누르는 느낌·키보드 초점 링 (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+/* ============================================================
+   v29 — 누르는 느낌(클릭·터치 피드백)
+   · 사용자: "버튼 누르는게(클릭하는것) 누르는지 확인이 안되고 동적인 느낌"
+   · 누를 수 있는 것은 모두 짧은 눌림 애니메이션(살짝 줄어듦 + 살짝 투명)을 준다.
+   · 아이폰 탭 지연은 touch-action: manipulation 으로 줄이고, 키보드에는 :focus-visible 링.
+   ============================================================ */
+button, a, select, [role="button"],
+.pill, .btn, .classchip, .acct-chip, .menu-toggle, .subbar button, .tabbar button,
+.quicks button, .m-row, .seg button, .seg-line button, .bday button, .att-days button,
+.kwchips button, .tabs button, .ttseg button, .icon-grid button, .ct .act .mini,
+.item, .nowcard, .pgm, .meal-c, .lms-c, .lnk, .att-cls, .cert-wrap, .mo, .nt-img, .nt-file,
+[data-no], [data-go], [data-m], [data-room], [data-bld], [data-course], [data-urg],
+[data-notice], [data-dormnotice], [data-dormpart], [data-thememode], [data-seg],
+[data-grade], [data-apply], [data-detail], [data-cat], [data-kwtoggle]{
+  transition: transform .1s ease, background-color .12s ease, opacity .12s ease, box-shadow .12s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active, a:active, select:active, [role="button"]:active,
+.pill:active, .btn:active, .classchip:active, .acct-chip:active, .menu-toggle:active,
+.subbar button:active, .tabbar button:active, .quicks button:active, .m-row:active,
+.seg button:active, .seg-line button:active, .bday button:active, .att-days button:active,
+.kwchips button:active, .tabs button:active, .ttseg button:active, .icon-grid button:active,
+.ct .act .mini:active, .item:active, .nowcard:active, .pgm:active,
+.lnk:active, .att-cls:active, .nt-img:active, .nt-file:active,
+[data-lms-course]:active,
+[data-no]:active, [data-go]:active, [data-m]:active, [data-room]:active, [data-bld]:active,
+[data-course]:active, [data-urg]:active, [data-notice]:active, [data-dormnotice]:active,
+[data-dormpart]:active, [data-thememode]:active, [data-seg]:active, [data-grade]:active,
+[data-apply]:active, [data-detail]:active, [data-cat]:active, [data-kwtoggle]:active{
+  transform: scale(.97);
+  opacity: .88;
+}
+/* 목록·카드처럼 바탕이 있는 것은 누르면 배경도 한 단계 진해진다(버튼 .pill.dark 같은 채워진 버튼은 제외)
+   v36 — 여러 행을 감싸는 목록 카드(.lms-c · .meal-c · .cert-wrap · .mo)는 통째로 눌리지 않게 빼고,
+   실제로 누르는 행(.lms-row[data-lms-course])에만 눌림 모션을 준다(사용자 #29815). */
+.item:active, .m-row:active, .quicks button:active, .nowcard:active, .pgm:active,
+.att-cls:active, [data-lms-course]:active{
+  background-color: var(--s2);
+}
+.lms-row[data-lms-course]:active{transform:scale(.988);background-color:var(--s2)}
+.tabbar button:active{transform: scale(.94)}
+/* 링은 키보드로 옮겨 다닐 때만(터치·클릭·시트 자동 초점에서는 보이지 않게 html.kbd 로 구분) */
+html.kbd button:focus-visible, html.kbd a:focus-visible, html.kbd select:focus-visible,
+html.kbd [role="button"]:focus-visible, html.kbd .pill:focus-visible, html.kbd .btn:focus-visible,
+html.kbd .m-row:focus-visible, html.kbd .item:focus-visible{
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce){
+  button:active, a:active, .pill:active, .btn:active, .item:active, .m-row:active,
+  .quicks button:active, .nowcard:active, .pgm:active, [data-go]:active, [data-m]:active,
+  [data-lms-course]:active{
+    transform: none;
+  }
+  button, a, .pill, .btn, .item, .m-row, .quicks button, .nowcard, .pgm{ transition: background-color .12s ease, opacity .12s ease }
+}

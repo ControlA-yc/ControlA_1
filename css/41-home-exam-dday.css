@@ -1,0 +1,22 @@
+/* css/41-home-exam-dday.css — v48 홈 시험 D-day 날짜별 묶음 (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+/* v48 — 홈 시험 D-day: 날짜별 묶음으로 내 시험 전체를 카드 안에서 한눈에
+   · 위 한 줄 = 기말고사 12.16~12.22 배지 + 공지 번호(긴 출처 문구는 시트·앱 정보에 그대로)
+   · 묶음 머리 = '12.16 (수)' + D-15 배지 한 번 · 그 아래 컴팩트 1줄(교시·시각 · 과목) */
+.v48-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border-bottom:1px solid var(--v7line)}
+.v48-b{flex:none;font-size:11.5px;font-weight:800;color:var(--amber-text);background:var(--warm1);border-radius:6px;padding:3px 7px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+.v48-src{flex:1;min-width:0;text-align:right;font-size:10.5px;font-weight:600;color:var(--v7sub);line-height:1.35;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v48-g + .v48-g{border-top:1px solid var(--v7line)}
+.v48-gh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px 2px}
+.v48-gh b{font-size:12px;font-weight:800;color:var(--v7ink);letter-spacing:-.01em;line-height:1.35}
+.v48-gh b span{font-weight:700;color:var(--v7sub);margin-left:3px}
+.v48-dd{flex:none;font-size:10.5px;font-weight:800;color:var(--v7sub);background:var(--s3);border-radius:5px;padding:2px 6px;line-height:1.35;white-space:nowrap}
+.v48-dd.hot{background:var(--redbg);color:var(--red-text)}
+.v48-r{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:baseline;gap:8px;padding:3px 14px}
+.v48-g .v48-r:last-child{padding-bottom:10px}
+.v48-r[data-exam]{cursor:pointer}
+.v48-r[data-exam]:active{background:var(--s3)}
+.v48-p{font-size:11px;font-weight:600;color:var(--v7sub);line-height:1.45;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v48-n{font-size:13px;font-weight:700;color:var(--v7ink);line-height:1.45;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.v48-k{font-style:normal;font-size:10px;font-weight:800;color:var(--amber-text);background:var(--warm2);border-radius:4px;padding:1px 4px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.v48-room{font-size:11px;font-weight:600;color:var(--v7sub);margin-left:5px;letter-spacing:-.01em}
+.v48-note{padding:9px 14px 11px;font-size:10.5px;font-weight:600;color:var(--v7sub);line-height:1.4;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;border-top:1px solid var(--v7line)}

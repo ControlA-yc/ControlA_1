@@ -1,0 +1,101 @@
+/* css/10-theme-v7-dark.css — v7 레이아웃 기준과 다크모드 색 토큰 (번호 순서 = 적용 순서. 순서를 바꾸지 마세요) */
+/* ============================================================
+   v7 — 실사용자(연암공대 재학생) 중심 UI
+   · 회색 배경 + 흰 카드(1px 선, 12px 라운드) · 큰 제목 · 44px 이상 터치 행
+   · 날짜 데일리 브리핑/4×3 아이콘 격자를 없애고 '지금·다음 수업 → 과제 → 학식 → 공지' 순서
+   ============================================================ */
+:root{
+  --v7bg:#f5f6f8;
+  --v7card:#ffffff;
+  --v7line:#e6e8ee;
+  --v7line2:#d5dae2;
+  --v7ink:#111827;
+  --v7muted:#6b7280;
+  --v7sub:#8b95a3;
+  --v7navy:#0f2347;
+  --v7amber:#b45309;
+  --v7green:#137a53;
+  --v7red:#b42318;
+  --v7radius:12px;
+  --tab-h:58px;
+}
+/* ============================================================
+   v29 — 다크모드 색 토큰
+   · 아이폰: prefers-color-scheme 를 따라간다(시스템 설정)
+   · 갤럭시(삼성 인터넷·크롬 강제 다크): 글자·배경을 함께 바꿔 흰 배경에 흰 글자가 되지 않게 한다
+   · 더보기 → 화면 설정에서 직접 고를 수도 있다(html[data-theme="light"|"dark"], 기본은 시스템)
+   ============================================================ */
+:root{
+  color-scheme: light dark;
+  --card:#ffffff;      /* 흰 카드·시트 배경 */
+  --bar:#ffffff;       /* 상단바·탭바 */
+  --s1:#fbfcfd;        /* 아주 옅은 면 */
+  --s2:#f7f8fa;        /* 옅은 회색 면 */
+  --s3:#eef1f5;        /* 조금 진한 회색 면 */
+  --warm1:#fff8ee;     /* 앰버 옅은 배경 */
+  --warm2:#fdf6e6;
+  --greenbg:#f3fbf7;
+  --greenbg2:#e9f6f3;
+  --redbg:#fff5f4;
+  --indigobg:#f5f5ff;
+  --linewarm:#eddcc2;
+  --linegreen:#cfe9dd;
+  --linered:#f0c2bd;
+  --head:#0f2347;      /* 제목·강한 글자 */
+  --solid:#0f2347;     /* 채워진 버튼 배경 */
+  --solidink:#ffffff;
+  --accent-text:#b45309;
+  --amber-text:#b45309;
+  --green-text:#137a53;
+  --red-text:#b42318;
+  --greenink:#1e8a5f;
+  --tealink:#0f766e;
+  --indigoink:#4338ca;
+  --amberink:#8a4908;
+  --gold:#c9a227;
+  --weekend:#c98080;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0b1118; --v7bg:#0b1118;
+    --card:#151d27; --v7card:#151d27; --bar:#10161e;
+    --s1:#131b24; --s2:#18212b; --s3:#1f2933;
+    --ink:#e9eef6; --v7ink:#e9eef6; --head:#dbe7f7;
+    --muted:#a9b5c5; --v7muted:#a9b5c5; --v7sub:#8e9aab;
+    --line:#28323f; --v7line:#28323f; --line2:#3a4657; --v7line2:#3a4657;
+    --navy:#dbe7f7; --navy-2:#b9cdea; --v7navy:#dbe7f7;
+    --solid:#2f5a96; --solidink:#ffffff;
+    --accent:#b45309; --accent-2:#c67d0a; --accent-line:#43331f; --accent-text:#f0b46a;
+    --v7amber:#b45309; --amber-text:#f0b46a;
+    --v7green:#137a53; --green-text:#5fd0a0;
+    --v7red:#b42318; --red-text:#ff8b7d;
+    --warm1:#2a2117; --warm2:#2c2418;
+    --greenbg:#132b21; --greenbg2:#11251e;
+    --redbg:#2c1715; --indigobg:#1b1d33;
+    --linewarm:#4a3a24; --linegreen:#2b5546; --linered:#5a2c26;
+    --greenink:#6fe0b0; --tealink:#5ed3c8; --indigoink:#a8b4ff; --amberink:#f0b46a;
+    --gold:#d6b23c; --weekend:#e0928b;
+  }
+}
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0b1118; --v7bg:#0b1118;
+  --card:#151d27; --v7card:#151d27; --bar:#10161e;
+  --s1:#131b24; --s2:#18212b; --s3:#1f2933;
+  --ink:#e9eef6; --v7ink:#e9eef6; --head:#dbe7f7;
+  --muted:#a9b5c5; --v7muted:#a9b5c5; --v7sub:#8e9aab;
+  --line:#28323f; --v7line:#28323f; --line2:#3a4657; --v7line2:#3a4657;
+  --navy:#dbe7f7; --navy-2:#b9cdea; --v7navy:#dbe7f7;
+  --solid:#2f5a96; --solidink:#ffffff;
+  --accent:#b45309; --accent-2:#c67d0a; --accent-line:#43331f; --accent-text:#f0b46a;
+  --v7amber:#b45309; --amber-text:#f0b46a;
+  --v7green:#137a53; --green-text:#5fd0a0;
+  --v7red:#b42318; --red-text:#ff8b7d;
+  --warm1:#2a2117; --warm2:#2c2418;
+  --greenbg:#132b21; --greenbg2:#11251e;
+  --redbg:#2c1715; --indigobg:#1b1d33;
+  --linewarm:#4a3a24; --linegreen:#2b5546; --linered:#5a2c26;
+  --greenink:#6fe0b0; --tealink:#5ed3c8; --indigoink:#a8b4ff; --amberink:#f0b46a;
+  --gold:#d6b23c; --weekend:#e0928b;
+}
