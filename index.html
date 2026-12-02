@@ -4,185 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1118" media="(prefers-color-scheme: dark)">
-<title>Ai 허니봇 · 연암공대 학교생활 도우미</title>
-<meta name="description" content="Ai 허니봇 — 학과·반별 시간표와 내 시간표 편집, 트랙반 안내, 호실 안내, 실시간 공지·키워드 푸시, 학식, 비교과, 출석 앱 바로가기를 한 화면에서 확인하는 연암공대 학교생활 도우미">
+<meta name="theme-color" content="#f2f6fc">
+<title>연암 캠퍼스 라이프</title>
+<meta name="description" content="연암공과대학교 학생을 위한 캠퍼스 도우미. 내 시간표, 강의별 메모, 학교 공지, 학식을 한곳에서.">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Ai 허니봇">
-<script>/* v29 — 저장된 화면 모드를 첫 그리기 전에 적용(깜박임 방지) */
-try{var _t=localStorage.getItem('yc.theme.v1');if(_t==='light'||_t==='dark')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
-<!-- CSS: 번호 순서 = 적용 순서(뒤 파일이 앞 파일을 덮어씁니다). 순서를 바꾸지 마세요 -->
-<link rel="stylesheet" href="./css/01-base.css">
-<link rel="stylesheet" href="./css/02-common-ui.css">
-<link rel="stylesheet" href="./css/03-timetable.css">
-<link rel="stylesheet" href="./css/04-tabs-chips-push.css">
-<link rel="stylesheet" href="./css/05-meal-day.css">
-<link rel="stylesheet" href="./css/06-track.css">
-<link rel="stylesheet" href="./css/07-sheet-notice-detail.css">
-<link rel="stylesheet" href="./css/08-forms-tabbar-legend.css">
-<link rel="stylesheet" href="./css/09-contacts-account.css">
-<link rel="stylesheet" href="./css/10-theme-v7-dark.css">
-<link rel="stylesheet" href="./css/11-v7-layout.css">
-<link rel="stylesheet" href="./css/12-transport-table.css">
-<link rel="stylesheet" href="./css/13-home-v7.css">
-<link rel="stylesheet" href="./css/14-more-segments.css">
-<link rel="stylesheet" href="./css/15-programs-lms-account.css">
-<link rel="stylesheet" href="./css/16-attendance.css">
-<link rel="stylesheet" href="./css/17-ask.css">
-<link rel="stylesheet" href="./css/18-certificates.css">
-<link rel="stylesheet" href="./css/19-meal-month.css">
-<link rel="stylesheet" href="./css/20-press-feedback.css">
-<link rel="stylesheet" href="./css/21-theme-v30.css">
-<link rel="stylesheet" href="./css/22-home-v30.css">
-<link rel="stylesheet" href="./css/23-dorm.css">
-<link rel="stylesheet" href="./css/24-backup.css">
-<link rel="stylesheet" href="./css/25-flat-ui-tokens.css">
-<link rel="stylesheet" href="./css/26-flat-widgets-search.css">
-<link rel="stylesheet" href="./css/27-timetable-pastel.css">
-<link rel="stylesheet" href="./css/28-programs-lms-v31.css">
-<link rel="stylesheet" href="./css/29-notices-v31.css">
-<link rel="stylesheet" href="./css/30-more-subscreens-v31.css">
-<link rel="stylesheet" href="./css/31-text-polish-v36.css">
-<link rel="stylesheet" href="./css/32-lms-files-v37.css">
-<link rel="stylesheet" href="./css/33-library.css">
-<link rel="stylesheet" href="./css/34-student-card.css">
-<link rel="stylesheet" href="./css/35-grades.css">
-<link rel="stylesheet" href="./css/36-academic-calendar.css">
-<link rel="stylesheet" href="./css/37-grades-rank.css">
-<link rel="stylesheet" href="./css/38-free-rooms.css">
-<link rel="stylesheet" href="./css/39-exam-notice-import.css">
-<link rel="stylesheet" href="./css/40-exam-card.css">
-<link rel="stylesheet" href="./css/41-home-exam-dday.css">
+<meta name="apple-mobile-web-app-title" content="캠퍼스 라이프">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>try{var t=JSON.parse(localStorage.getItem('ycl.theme'));if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/mobile.css" media="(max-width: 1023.98px)">
+<link rel="stylesheet" href="./css/desktop.css" media="(min-width: 1024px)">
 </head>
 <body>
-<div class="app">
-  <header class="appbar">
-    <div class="brand">
-      <img class="mark badge" src="icon-192.png" alt="" width="22" height="22" decoding="async">
-      Ai 허니봇
-    </div>
-    <div class="hdr-right">
-      <button class="acct-chip" id="acctChip" type="button">학사 연동</button>
-      <button class="classchip" id="classChip" type="button">전기전자 1A</button>
-    </div>
-  </header>
-  <div class="subbar" id="subbar" hidden>
-    <button type="button" id="subBack" aria-label="뒤로">‹</button>
-    <b id="subTitle">학식</b>
-  </div>
+<div id="app" class="app"></div>
+<noscript>연암 캠퍼스 라이프를 사용하려면 자바스크립트를 켜 주세요.</noscript>
 
-  <main>
-    <section class="view active" id="view-home"></section>
-    <section class="view" id="view-timetable"></section>
-    <section class="view" id="view-program"></section>
-    <section class="view" id="view-notice"></section>
-    <section class="view" id="view-more"></section>
-    <section class="view" id="view-meal"></section>
-    <section class="view" id="view-campus"></section>
-    <section class="view" id="view-track"></section>
-    <section class="view" id="view-academic"></section>
-    <section class="view" id="view-grades"></section>
-    <section class="view" id="view-contacts"></section>
-  </main>
-
-  <nav class="tabbar" id="tabbar" aria-label="주요 화면">
-    <button type="button" data-view="home" class="on" aria-label="홈">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4z"/></svg>
-      <span>홈</span>
-    </button>
-    <button type="button" data-view="timetable" aria-label="시간표">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15"/><path d="M3.5 10h17M8.5 5V3M15.5 5V3"/></svg>
-      <span>시간표</span>
-    </button>
-    <button type="button" data-view="program" aria-label="비교과와 LMS">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10V21l-5-3.2L7 21z"/><path d="M10 8h4"/></svg>
-      <span>비교과</span>
-    </button>
-    <button type="button" data-view="notice" aria-label="공지">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>
-      <span>공지</span>
-    </button>
-    <button type="button" data-view="more" aria-label="더보기">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></svg>
-      <span>더보기</span>
-    </button>
-  </nav>
-</div>
-
-<div class="backdrop" id="backdrop"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="grab"></div>
-  <div class="sh">
-    <h2 id="sheetTitle">제목</h2>
-    <button type="button" id="sheetClose" aria-label="닫기">×</button>
-  </div>
-  <div class="sb" id="sheetBody"></div>
-</div>
-
-<!-- JS · 데이터 -->
-<script src="./js/data/campus.js"></script>
-<script src="./js/data/timetable.js"></script>
-<script src="./js/data/campus-content.js"></script>
-<!-- JS · 핵심 -->
-<script src="./js/core/state.js"></script>
-<script src="./js/core/utils.js"></script>
-<script src="./js/core/today.js"></script>
-<script src="./js/core/shell.js"></script>
-<!-- JS · 기능 -->
-<script src="./js/features/academic-calendar.js"></script>
-<script src="./js/features/timetable/model.js"></script>
-<script src="./js/features/timetable/screen.js"></script>
-<script src="./js/features/timetable/track.js"></script>
-<script src="./js/features/rooms.js"></script>
-<script src="./js/features/push-keywords.js"></script>
-<script src="./js/features/notices/list.js"></script>
-<script src="./js/features/notices/detail.js"></script>
-<script src="./js/features/programs/render.js"></script>
-<script src="./js/features/programs/mileage.js"></script>
-<script src="./js/features/programs/special-credit.js"></script>
-<script src="./js/features/programs/panels.js"></script>
-<script src="./js/features/programs/ness-apply.js"></script>
-<script src="./js/features/attendance.js"></script>
-<script src="./js/features/academic/session.js"></script>
-<script src="./js/features/library.js"></script>
-<script src="./js/features/academic/link.js"></script>
-<script src="./js/features/academic/panels.js"></script>
-<script src="./js/features/academic/screen.js"></script>
-<script src="./js/features/academic/grades.js"></script>
-<script src="./js/features/contacts.js"></script>
-<script src="./js/features/assignments.js"></script>
-<script src="./js/features/ask.js"></script>
-<script src="./js/features/meal/home.js"></script>
-<script src="./js/features/meal/screen.js"></script>
-<script src="./js/features/home/widgets.js"></script>
-<script src="./js/features/home/greeting.js"></script>
-<script src="./js/features/home/render.js"></script>
-<script src="./js/features/weather.js"></script>
-<script src="./js/features/onboarding.js"></script>
-<script src="./js/features/settings/theme.js"></script>
-<script src="./js/features/settings/more.js"></script>
-<script src="./js/features/settings/backup.js"></script>
-<script src="./js/features/settings/diagnostics.js"></script>
-<script src="./js/features/dorm.js"></script>
-<script src="./js/features/certificates.js"></script>
-<script src="./js/features/council.js"></script>
-<script src="./js/features/transport.js"></script>
-<script src="./js/features/student-card.js"></script>
-<script src="./js/features/exams/import-xlsx.js"></script>
-<script src="./js/features/exams/import-pdf.js"></script>
-<script src="./js/features/exams/import-file.js"></script>
-<script src="./js/features/exams/schedule-2026-2.js"></script>
-<script src="./js/features/exams/dday.js"></script>
-<script src="./js/features/exams/notice-import.js"></script>
-<script src="./js/features/lms-courses.js"></script>
-<script src="./js/features/books.js"></script>
-<!-- JS · 시작(맨 마지막) -->
-<script src="./js/core/start.js"></script>
-<script src="./honeybot-install-helper.js"></script>
-<script src="./js/install-init.js"></script>
+<script src="./js/data/school.js"></script>
+<script src="./js/core.js"></script>
+<script src="./js/model.js"></script>
+<script src="./js/ui.js"></script>
+<script src="./js/pages/memos.js"></script>
+<script src="./js/pages/memos-view.js"></script>
+<script src="./js/pages/timetable.js"></script>
+<script src="./js/pages/notices.js"></script>
+<script src="./js/pages/meal.js"></script>
+<script src="./js/pages/home.js"></script>
+<script src="./js/pages/settings.js"></script>
+<script src="./js/app.js"></script>
 </body>
 </html>

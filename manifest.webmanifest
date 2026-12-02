@@ -1,18 +1,16 @@
 {
-  "name": "Ai 허니봇 - 연암공대 학교생활 도우미",
-  "short_name": "Ai 허니봇",
-  "description": "오늘 수업·과제·학식·공지를 한 화면에서. 학과·반별 실제 시간표와 LMS·뉴칼라 비교과 신청까지 앱 안에서 처리하는 연암공대 생활 도우미",
+  "name": "연암 캠퍼스 라이프",
+  "short_name": "캠퍼스 라이프",
+  "description": "연암공과대학교 학생을 위한 시간표 · 강의 메모 · 공지 · 학식 도우미",
   "lang": "ko",
-  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f5f6f8",
-  "theme_color": "#0f2347",
+  "background_color": "#f2f6fc",
+  "theme_color": "#2160f3",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
