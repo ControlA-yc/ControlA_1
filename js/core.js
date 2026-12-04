@@ -1,17 +1,20 @@
 const APP_NAME = '연암 캠퍼스 라이프';
-const APP_VER = '1.0.1';
+const APP_VER = '1.0.3';
 const API_DEFAULT = '/w';
 
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
-  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} storeChanged(k); },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} storeChanged(k); }
 };
 
 const KEYS = {
   timetables:'ycl.timetables', active:'ycl.activeTimetable', personal:'ycl.personal',
-  memos:'ycl.memos', theme:'ycl.theme', meal:'ycl.meal', keywords:'ycl.keywords', migrated:'ycl.migrated', api:'ycl.apiBase'
+  memos:'ycl.memos', theme:'ycl.theme', meal:'ycl.meal', keywords:'ycl.keywords', migrated:'ycl.migrated', api:'ycl.apiBase',
+  syncCode:'ycl.syncCode', syncRev:'ycl.syncRev', syncDirty:'ycl.syncDirty', syncAt:'ycl.syncAt'
 };
+
+function storeChanged(k){ if (typeof syncTouch === 'function') syncTouch(k); }
 
 const API = String(store.get(KEYS.api, '') || API_DEFAULT).replace(/\/+$/, '');
 

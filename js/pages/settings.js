@@ -96,7 +96,7 @@ PAGES.settings = {
       INSTALL_PROMPT ? '<button type="button" class="btn primary sm" id="installBtn">설치</button>' : '');
     const html = '<section class="card set-group"><h3>시간표</h3>'
       + settingsRow('calendar', '내 시간표', esc(timetableLabel(t)) + ' · 시간표 ' + loadTimetables().length + '개', '<button type="button" class="btn soft sm" data-action="class">관리</button>')
-      + settingsRow('note', '강의 메모', '메모 ' + memos + '개가 이 기기에 저장돼 있어요.', '<button type="button" class="btn soft sm" data-go="memos">보기</button>')
+      + settingsRow('note', '강의 메모', '메모 ' + memos + '개가 저장돼 있어요.', '<button type="button" class="btn soft sm" data-go="memos">보기</button>')
       + '</section>'
       + '<section class="card set-group"><h3>화면</h3>'
       + settingsRow('sun', '화면 모드', '기기 설정을 따르거나 직접 고를 수 있어요.', '<div class="mini-seg" id="themeSeg">'
@@ -109,13 +109,18 @@ PAGES.settings = {
       + '<div id="connBox" class="conn-box"></div>'
       + '<button type="button" class="link-btn" id="apiBtn">' + icon('edit', 'xs') + '서버 주소 바꾸기</button>'
       + '</section>'
+      + syncSectionHTML()
+      + '<section class="card set-group"><h3>학교 사이트</h3>'
+      + SCHOOL_LINKS.map(l => settingsRow('external', esc(l.title), esc(l.desc), '<a class="btn soft sm" href="' + esc(l.url) + '" target="_blank" rel="noopener">열기</a>')).join('')
+      + '<p class="set-note">로그인이 필요한 서비스는 학교 사이트로 이동해서 로그인해요. 이 앱은 학교 아이디 · 비밀번호를 받지 않아요.</p>'
+      + '</section>'
       + '<section class="card set-group"><h3>데이터</h3>'
       + settingsRow('download', '백업 파일 저장', '시간표 · 개인 일정 · 메모 · 설정을 파일로 내보내요. 기기를 바꿀 때 써 주세요.', '<button type="button" class="btn soft sm" id="exportBtn">저장</button>')
       + settingsRow('upload', '백업 불러오기', '저장한 백업 파일로 되돌려요.', '<label class="btn soft sm file-btn">불러오기<input type="file" accept="application/json,.json" id="importInput" hidden></label>')
       + settingsRow('trash', '모든 데이터 지우기', '이 기기에 저장된 시간표와 메모를 모두 지워요.', '<button type="button" class="btn ghost danger-text sm" id="resetBtn">지우기</button>')
       + '</section>'
       + '<div class="about">' + brandMark() + '<b>' + APP_NAME + '</b><small>버전 ' + APP_VER + ' · 연암공과대학교 학생을 위한 캠퍼스 도우미</small>'
-      + '<small>공지는 학교 홈페이지, 학식은 아워홈 밀케어 정보를 바탕으로 보여 드려요. 모든 시간표와 메모는 이 기기에만 저장돼요.</small></div>';
+      + '<small>공지는 학교 홈페이지, 학식은 아워홈 밀케어 정보를 바탕으로 보여 드려요. 시간표와 메모는 이 기기에 저장되고, 동기화 코드를 만들면 서버에도 저장돼요.</small></div>';
     main.innerHTML = UI.desktop ? pageHead('설정', '시간표 · 화면 · 데이터를 관리해요.') + '<div class="settings-grid">' + html + '</div>' : '<div class="page settings">' + html + '</div>';
     $$('[data-theme-set]', main).forEach(b => b.addEventListener('click', function(){
       store.set(KEYS.theme, b.getAttribute('data-theme-set')); applyTheme();
@@ -125,12 +130,14 @@ PAGES.settings = {
     $('#exportBtn').addEventListener('click', exportBackup);
     $('#importInput').addEventListener('change', function(){ if (this.files[0]) importBackup(this.files[0]); this.value = ''; });
     $('#resetBtn').addEventListener('click', function(){
-      confirmPanel('모든 데이터 지우기', '시간표, 개인 일정, 강의 메모, 설정이 모두 지워져요. 먼저 백업 파일을 저장해 두는 걸 추천해요.', '모두 지우기', function(){
+      confirmPanel('모든 데이터 지우기', '이 기기의 시간표, 개인 일정, 강의 메모, 설정이 모두 지워져요. 동기화 중이면 연결도 끊기고, 서버의 데이터는 남아요.', '모두 지우기', function(){
+        syncDisconnect();
         Object.keys(KEYS).forEach(k => { if (k !== 'migrated') store.del(KEYS[k]); });
         state.ttSel = null; state.selectedLecture = null;
         applyTheme(); syncShell(); rerender(); toast('모든 데이터를 지웠어요');
       });
     });
+    bindSyncSection(main);
     paintConn();
     $('#connBtn').addEventListener('click', runConnCheck);
     $('#apiBtn').addEventListener('click', openApiPanel);

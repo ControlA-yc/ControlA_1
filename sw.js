@@ -1,10 +1,10 @@
-const CACHE = 'yeonam-campus-life-1.0.1';
+const CACHE = 'yeonam-campus-life-1.0.3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/mobile.css', './css/desktop.css',
   './js/data/school.js', './js/data/academic.js', './js/pages/calendar.js', './js/core.js', './js/model.js', './js/ui.js',
   './js/pages/memos.js', './js/pages/memos-view.js', './js/pages/timetable.js', './js/pages/notices.js',
-  './js/pages/meal.js', './js/pages/home.js', './js/pages/settings.js', './js/app.js',
+  './js/pages/meal.js', './js/pages/home.js', './js/sync.js', './js/pages/settings.js', './js/app.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 

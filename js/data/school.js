@@ -46,3 +46,10 @@ const MEAL_INFO = {
     "android": "https://play.google.com/store/apps/details?id=com.ourhome.fsmobileticket"
   }
 };
+
+const SCHOOL_LINKS = [
+  { title:'통합정보시스템 (포털)', desc:'성적 · 수강 · 학적 조회', url:'https://portal.yc.ac.kr/ezPortal/MainPage/Index' },
+  { title:'LMS', desc:'온라인 강의 · 과제 제출', url:'https://lms.yc.ac.kr/' },
+  { title:'학사행정', desc:'학사행정 시스템', url:'https://mtais.yc.ac.kr:447/' },
+  { title:'학교 홈페이지', desc:'연암공과대학교', url:'https://www.yc.ac.kr/www/index.do' }
+];
