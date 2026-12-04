@@ -5,6 +5,7 @@ const ICONS = {
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   meal:'<path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-2.2 0-4 2.5-4 6v5h4"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  grid:'<rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M9 9.5v11M15 9.5v11"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   x:'<path d="M18 6 6 18M6 6l12 12"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -38,8 +39,9 @@ function icon(name, cls){
 
 const NAV = [
   { id:'home', label:'홈', icon:'home' },
-  { id:'timetable', label:'시간표', icon:'calendar' },
+  { id:'timetable', label:'시간표', icon:'grid' },
   { id:'memos', label:'강의 메모', short:'메모', icon:'note' },
+  { id:'calendar', label:'학사일정', short:'학사', icon:'calendar' },
   { id:'notices', label:'공지사항', short:'공지', icon:'bell' },
   { id:'meal', label:'학식', icon:'meal' }
 ];

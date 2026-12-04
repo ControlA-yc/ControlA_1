@@ -1,6 +1,6 @@
 const APP_NAME = '연암 캠퍼스 라이프';
-const APP_VER = '1.0.0';
-const API = '/w';
+const APP_VER = '1.0.1';
+const API_DEFAULT = '/w';
 
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -10,8 +10,10 @@ const store = {
 
 const KEYS = {
   timetables:'ycl.timetables', active:'ycl.activeTimetable', personal:'ycl.personal',
-  memos:'ycl.memos', theme:'ycl.theme', meal:'ycl.meal', keywords:'ycl.keywords', migrated:'ycl.migrated'
+  memos:'ycl.memos', theme:'ycl.theme', meal:'ycl.meal', keywords:'ycl.keywords', migrated:'ycl.migrated', api:'ycl.apiBase'
 };
+
+const API = String(store.get(KEYS.api, '') || API_DEFAULT).replace(/\/+$/, '');
 
 (function migrate(){
   if (store.get(KEYS.migrated, false)) return;

@@ -3,7 +3,7 @@ function lectureListHTML(sel){
   return '<div class="lec-list">'
     + (UI.desktop ? '<button type="button" class="lec-row all' + (!sel ? ' on' : '') + '" data-lec="">' + icon('list') + '<div class="lec-main"><b>모든 메모</b><small>강의 구분 없이 보기 · 검색</small></div><span class="count">' + loadMemos().length + '</span></button>' : '')
     + (lecs.length ? lecs.map(l => lectureRowHTML(l, sel && sel.id === l.id)).join('') : '<div class="hint-box">시간표에서 강의를 먼저 입력해 주세요.</div>')
-    + (orphans.length ? '<div class="list-sub">지난 강의 · 다른 반</div>' + orphans.map(l => lectureRowHTML(l, sel && sel.id === l.id)).join('') : '')
+    + (orphans.length ? '<div class="list-sub">다른 시간표 · 지난 강의</div>' + orphans.map(l => lectureRowHTML(l, sel && sel.id === l.id)).join('') : '')
     + '</div>';
 }
 

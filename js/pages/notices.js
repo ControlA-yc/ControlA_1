@@ -9,6 +9,12 @@ const KEYWORD_RULES = {
 };
 const PUSH = { supported:false, subscribed:false, busy:false, msg:'' };
 
+async function readJson(res){
+  const text = await res.text();
+  try{ return JSON.parse(text); }
+  catch(e){ throw new Error(/^\s*</.test(text) ? '서버 대신 웹페이지가 돌아왔어요 (/w 프록시 확인)' : '응답 형식 오류'); }
+}
+
 function mapNotice(n){
   return { no:String(n.articleNo), cat:n.category || '일반', title:n.title, org:n.author || '', date:n.date || '', end:n.deadline || '',
     kind:n.deadlineKind || '', dday:typeof n.dday === 'number' ? n.dday : null, url:n.url || '', isNew:!!n.isNew, hasFile:!!n.hasFile, live:true };
@@ -51,8 +57,8 @@ async function loadNotices(force){
   try{
     const res = await fetch(API + '/api/notices?limit=20' + (force ? '&refresh=1' : ''), { cache:'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const d = await res.json();
-    if (!d.ok || !Array.isArray(d.notices)) throw new Error('응답 형식 오류');
+    const d = await readJson(res);
+    if (!d.ok || !Array.isArray(d.notices)) throw new Error(d.error || d.message || '응답 형식 오류');
     NOTICE.items = d.notices.map(mapNotice);
     NOTICE.meta = { fetchedAt:d.fetchedAt, total:d.totalCount };
   }catch(e){ NOTICE.error = String(e && e.message || e); }
@@ -72,7 +78,7 @@ async function searchNotices(reset){
   try{
     const res = await fetch(API + '/api/notices?q=' + encodeURIComponent(q) + '&searchKey=' + (NSEARCH.scope === 'all' ? 'all' : 'article_title')
       + '&limit=20&page=' + page, { cache:'no-store' });
-    const d = await res.json();
+    const d = await readJson(res);
     if (seq !== NSEARCH.seq) return;
     if (!res.ok || !d || !d.ok) throw new Error((d && (d.message || d.error)) || 'HTTP ' + res.status);
     const rows = (d.notices || []).map(mapNotice);
@@ -102,7 +108,7 @@ function noticeRowHTML(n){
 
 function noticeStatusHTML(){
   if (NOTICE.loading) return '<span class="live wait"></span>학교 공지를 불러오는 중';
-  if (NOTICE.error) return '<span class="live off"></span>연결이 안 돼 저장된 공지를 보여 드려요';
+  if (NOTICE.error) return '<span class="live off"></span><span>서버 연결 실패 · 저장된 공지를 보여 드려요<br><small class="err-detail">' + esc(NOTICE.error) + ' · 설정 › 서버 연결에서 확인</small></span>';
   if (NOTICE.items){
     const t = NOTICE.meta && NOTICE.meta.fetchedAt ? new Date(NOTICE.meta.fetchedAt) : new Date();
     return '<span class="live"></span>실시간 · ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ' 갱신';

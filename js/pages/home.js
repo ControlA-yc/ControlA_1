@@ -1,4 +1,11 @@
-
+function greeting(){
+  const h = new Date().getHours();
+  if (h < 6) return '늦은 밤이에요';
+  if (h < 11) return '좋은 아침이에요';
+  if (h < 14) return '점심 맛있게 드세요';
+  if (h < 18) return '오후도 힘내요';
+  return '오늘 하루 수고했어요';
+}
 
 function heroHTML(){
   const t = activeTimetable();
@@ -77,8 +84,14 @@ function mealHomeHTML(){
   }).join('') + '</div>';
 }
 
+function calendarHomeHTML(){
+  const up = acadUpcoming(4);
+  return '<div class="sec-head"><h2>학사일정</h2><button type="button" class="link" data-go="calendar">전체' + icon('chevronR', 'xs') + '</button></div>'
+    + (up.length ? '<div class="acad-list">' + up.map(acadRowHTML).join('') + '</div>' : '<p class="muted pad">남은 학사일정이 없어요.</p>');
+}
+
 function noticesHomeHTML(){
-  const list = noticeItems().slice(0, UI.desktop ? 5 : 4);
+  const list = noticeItems().slice(0, UI.desktop ? 6 : 4);
   return '<div class="sec-head"><h2>최근 공지</h2><button type="button" class="link" data-go="notices">전체' + icon('chevronR', 'xs') + '</button></div>'
     + '<div class="notice-list compact">' + list.map(noticeRowHTML).join('') + '</div>';
 }
@@ -93,12 +106,14 @@ PAGES.home = {
         + '<section class="card hg-up">' + upcomingHomeHTML() + '</section>'
         + '<section class="card hg-today">' + todayTimelineHTML() + '</section>'
         + '<section class="card hg-meal">' + mealHomeHTML() + '</section>'
+        + '<section class="card hg-cal">' + calendarHomeHTML() + '</section>'
         + '<section class="card hg-notice">' + noticesHomeHTML() + '</section>'
         + '</div>';
     } else {
       main.innerHTML = '<div class="page home">' + head + heroHTML()
         + '<section class="card">' + upcomingHomeHTML() + '</section>'
         + '<section class="card">' + todayTimelineHTML() + '</section>'
+        + '<section class="card">' + calendarHomeHTML() + '</section>'
         + '<section class="card">' + mealHomeHTML() + '</section>'
         + '<section class="card">' + noticesHomeHTML() + '</section></div>';
     }

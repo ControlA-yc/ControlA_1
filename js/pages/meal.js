@@ -21,12 +21,14 @@ async function loadMealWeek(monday, force){
   MEAL.busy[key] = true; MEAL.err[key] = '';
   if (state.view === 'meal') paintMeal();
   try{
-    const res = await fetch(API + '/api/yc/meal?week=1&date=' + key + (force ? '&refresh=1' : ''));
-    const d = await res.json();
-    if (!d || !d.ok || !Array.isArray(d.days)) throw new Error((d && (d.error || d.message)) || '식단을 불러오지 못했어요');
+    const isThisWeek = key === ymdCompact(mondayOf(new Date()));
+    const res = await fetch(API + '/api/yc/meal?week=1' + (isThisWeek ? '' : '&date=' + key) + (force ? '&refresh=1' : ''), { cache:'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await readJson(res);
+    if (!d || !d.ok || !Array.isArray(d.days)) throw new Error((d && (d.error || d.message)) || '응답 형식 오류');
     MEAL.weeks[key] = { days:d.days, at:Date.now() };
-    if (key === ymdCompact(mondayOf(new Date()))) store.set(KEYS.meal, { key:key, days:d.days, at:Date.now() });
-  }catch(e){ MEAL.err[key] = '식단을 불러오지 못했어요'; }
+    if (isThisWeek) store.set(KEYS.meal, { key:key, days:d.days, at:Date.now() });
+  }catch(e){ MEAL.err[key] = '식단을 불러오지 못했어요 (' + (e && e.message || e) + ')'; }
   MEAL.busy[key] = false;
   if (state.view === 'meal') paintMeal();
   if (state.view === 'home') rerender();

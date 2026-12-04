@@ -1,0 +1,105 @@
+function acadStart(a){ return a.d.split('~')[0]; }
+function acadEnd(a){ const p = a.d.split('~'); return p[1] || p[0]; }
+
+function acadState(a){
+  const t = todayStr();
+  if (acadEnd(a) < t) return 'past';
+  if (acadStart(a) <= t) return 'now';
+  return 'future';
+}
+
+function acadSorted(){
+  return ACADEMIC.slice().sort((x, y) => acadStart(x).localeCompare(acadStart(y)) || acadEnd(x).localeCompare(acadEnd(y)));
+}
+
+function acadUpcoming(limit){ return acadSorted().filter(a => acadState(a) !== 'past').slice(0, limit || 99); }
+
+function acadKind(a){
+  if (/고사|시험/.test(a.t) && !/성적/.test(a.t)) return 'exam';
+  if (/성탄|신정|설|추석|연휴|공휴/.test(a.t)) return 'holiday';
+  if (/수강신청|복학|휴학|신청/.test(a.t)) return 'apply';
+  if (/개강|종강|종료|입학|학위/.test(a.t)) return 'milestone';
+  return 'etc';
+}
+
+function acadRange(a){
+  const s = acadStart(a), e = acadEnd(a);
+  const f = d => { const x = parseDate(d); return (x.getMonth() + 1) + '.' + x.getDate() + '(' + WEEKDAY[x.getDay()] + ')'; };
+  return s === e ? f(s) : f(s) + ' – ' + f(e);
+}
+
+function acadBadge(a){
+  const st = acadState(a);
+  if (st === 'now') return '<span class="dday hot">진행 중</span>';
+  if (st === 'past') return '<span class="dday past">지남</span>';
+  const n = daysUntil(acadStart(a));
+  return '<span class="dday' + (n <= 7 ? ' warm' : '') + '">' + ddayText(n) + '</span>';
+}
+
+function acadRowHTML(a){
+  return '<div class="acad-row k-' + acadKind(a) + ' ' + acadState(a) + '"><i class="acad-dot"></i>'
+    + '<div class="acad-main"><b>' + esc(a.t) + '</b><small>' + acadRange(a) + '</small></div>' + acadBadge(a) + '</div>';
+}
+
+function acadMonthHTML(ym){
+  const y = +ym.slice(0, 4), m = +ym.slice(4, 6) - 1;
+  const first = new Date(y, m, 1);
+  const start = new Date(y, m, 1 - first.getDay());
+  const today = todayStr();
+  const list = acadSorted();
+  let h = '<div class="cal-grid">' + WEEKDAY.map((d, i) => '<div class="cal-wd' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + d + '</div>').join('');
+  for (let i = 0; i < 42; i++){
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const k = ymd(d);
+    const ev = list.filter(a => acadStart(a) <= k && k <= acadEnd(a));
+    const out = d.getMonth() !== m;
+    h += '<div class="cal-day' + (out ? ' out' : '') + (k === today ? ' today' : '') + (d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '') + '">'
+      + '<span class="cal-num">' + d.getDate() + '</span>'
+      + ev.slice(0, UI.desktop ? 3 : 2).map(a => '<span class="cal-ev k-' + acadKind(a) + '" title="' + esc(a.t) + '">' + (UI.desktop ? esc(a.t) : '') + '</span>').join('')
+      + '</div>';
+    if (i === 34 && new Date(start.getFullYear(), start.getMonth(), start.getDate() + 35).getMonth() !== m) break;
+  }
+  return h + '</div>';
+}
+
+function acadMonthList(ym){
+  const s = ym.slice(0, 4) + '-' + ym.slice(4, 6) + '-01';
+  const e = ym.slice(0, 4) + '-' + ym.slice(4, 6) + '-31';
+  return acadSorted().filter(a => acadStart(a) <= e && acadEnd(a) >= s);
+}
+
+function acadLegend(){
+  return '<div class="cal-legend"><span class="k-exam">시험</span><span class="k-apply">신청</span><span class="k-milestone">개강·종강</span><span class="k-holiday">휴일</span><span class="k-etc">기타</span></div>';
+}
+
+PAGES.calendar = {
+  render(main){
+    if (!state.calYm) state.calYm = ymdCompact(new Date()).slice(0, 6);
+    const ym = state.calYm;
+    const y = +ym.slice(0, 4), m = +ym.slice(4, 6);
+    const nav = '<div class="week-nav"><button type="button" class="icon-btn" data-cal="-1" aria-label="이전 달">' + icon('chevronL') + '</button>'
+      + '<b>' + y + '년 ' + m + '월</b><button type="button" class="icon-btn" data-cal="1" aria-label="다음 달">' + icon('chevronR') + '</button>'
+      + (ym !== ymdCompact(new Date()).slice(0, 6) ? '<button type="button" class="btn ghost sm" data-cal="0">이번 달</button>' : '') + '</div>';
+    const monthEv = acadMonthList(ym);
+    const monthList = monthEv.length ? monthEv.map(acadRowHTML).join('') : '<p class="muted pad">이 달에는 등록된 학사일정이 없어요.</p>';
+    const up = acadUpcoming(8);
+    const upList = up.length ? up.map(acadRowHTML).join('') : '<p class="muted pad">남은 학사일정이 없어요.</p>';
+    const src = '<p class="muted small acad-src">출처: ' + esc(ACADEMIC_SOURCE) + '. 바뀔 수 있으니 중요한 일정은 학교 공지를 함께 확인해 주세요.</p>';
+    if (UI.desktop){
+      main.innerHTML = pageHead('학사일정', '2026학년도 2학기 ~ 2027학년도 1학기 주요 일정이에요.')
+        + '<div class="cal-layout"><section class="card">' + nav + acadMonthHTML(ym) + acadLegend() + '</section>'
+        + '<aside class="cal-side"><section class="card"><div class="sec-head"><h2>' + m + '월 일정</h2><span>' + monthEv.length + '개</span></div>' + monthList + '</section>'
+        + '<section class="card"><div class="sec-head"><h2>다가오는 일정</h2></div>' + upList + src + '</section></aside></div>';
+    } else {
+      main.innerHTML = '<div class="page"><section class="card">' + nav + acadMonthHTML(ym) + acadLegend() + '</section>'
+        + '<section class="card"><div class="sec-head"><h2>' + m + '월 일정</h2><span>' + monthEv.length + '개</span></div>' + monthList + '</section>'
+        + '<section class="card"><div class="sec-head"><h2>다가오는 일정</h2></div>' + upList + src + '</section></div>';
+    }
+    $$('[data-cal]', main).forEach(b => b.addEventListener('click', function(){
+      const step = +b.getAttribute('data-cal');
+      if (step === 0) state.calYm = ymdCompact(new Date()).slice(0, 6);
+      else { const d = new Date(y, m - 1 + step, 1); state.calYm = ymdCompact(d).slice(0, 6); }
+      rerender();
+    }));
+  }
+};
