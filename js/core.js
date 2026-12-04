@@ -1,5 +1,5 @@
 const APP_NAME = '연암 캠퍼스 라이프';
-const APP_VER = '1.0.3';
+const APP_VER = '1.0.4';
 const API_DEFAULT = '/w';
 
 const store = {
@@ -11,7 +11,7 @@ const store = {
 const KEYS = {
   timetables:'ycl.timetables', active:'ycl.activeTimetable', personal:'ycl.personal',
   memos:'ycl.memos', theme:'ycl.theme', meal:'ycl.meal', keywords:'ycl.keywords', migrated:'ycl.migrated', api:'ycl.apiBase',
-  syncCode:'ycl.syncCode', syncRev:'ycl.syncRev', syncDirty:'ycl.syncDirty', syncAt:'ycl.syncAt'
+  academic:'ycl.academic', syncCode:'ycl.syncCode', syncRev:'ycl.syncRev', syncDirty:'ycl.syncDirty', syncAt:'ycl.syncAt'
 };
 
 function storeChanged(k){ if (typeof syncTouch === 'function') syncTouch(k); }

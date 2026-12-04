@@ -1,3 +1,29 @@
+// 학교 홈페이지 학사일정 받아 오기 (오늘 기준, 6시간마다)
+const ACAD_TTL = 6 * 60 * 60 * 1000;
+function acadUse(c){
+  if (!c || !Array.isArray(c.items) || !c.items.length) return false;
+  ACADEMIC.length = 0;
+  c.items.forEach(x => { if (x && typeof x.d === 'string' && typeof x.t === 'string') ACADEMIC.push({ d:x.d, t:x.t }); });
+  const at = new Date(c.at);
+  ACADEMIC_SOURCE = '학교 홈페이지 학사일정 (' + (at.getMonth() + 1) + '.' + at.getDate() + ' ' + pad(at.getHours()) + ':' + pad(at.getMinutes()) + ' 받음)';
+  return true;
+}
+async function loadAcademic(force){
+  const c = store.get(KEYS.academic, null);
+  const month = todayStr().slice(0, 7);
+  if (c) acadUse(c);
+  if (!force && c && c.month === month && Date.now() - c.at < ACAD_TTL) return;
+  if (location.protocol === 'file:') return;
+  try{
+    const res = await fetch(API + '/api/academic?month=' + month, { cache:'no-store' });
+    const d = await readJson(res);
+    if (!d || !d.ok || !Array.isArray(d.items) || !d.items.length) return;
+    const next = { at:Date.now(), month, items:d.items };
+    store.set(KEYS.academic, next);
+    if (acadUse(next) && (state.view === 'calendar' || state.view === 'home') && !$('#layer')) rerender();
+  }catch(e){}
+}
+
 function acadStart(a){ return a.d.split('~')[0]; }
 function acadEnd(a){ const p = a.d.split('~'); return p[1] || p[0]; }
 
@@ -86,7 +112,7 @@ PAGES.calendar = {
     const upList = up.length ? up.map(acadRowHTML).join('') : '<p class="muted pad">남은 학사일정이 없어요.</p>';
     const src = '<p class="muted small acad-src">출처: ' + esc(ACADEMIC_SOURCE) + '. 바뀔 수 있으니 중요한 일정은 학교 공지를 함께 확인해 주세요.</p>';
     if (UI.desktop){
-      main.innerHTML = pageHead('학사일정', '2026학년도 2학기 ~ 2027학년도 1학기 주요 일정이에요.')
+      main.innerHTML = pageHead('학사일정', '학교 홈페이지 학사일정을 오늘 날짜 기준으로 받아 와요.')
         + '<div class="cal-layout"><section class="card">' + nav + acadMonthHTML(ym) + acadLegend() + '</section>'
         + '<aside class="cal-side"><section class="card"><div class="sec-head"><h2>' + m + '월 일정</h2><span>' + monthEv.length + '개</span></div>' + monthList + '</section>'
         + '<section class="card"><div class="sec-head"><h2>다가오는 일정</h2></div>' + upList + src + '</section></aside></div>';

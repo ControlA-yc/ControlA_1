@@ -19,6 +19,7 @@
     if (state.view === 'home' || state.view === 'timetable') rerender();
   }, 60000);
   startSync();
+  loadAcademic();
   if ('serviceWorker' in navigator && location.protocol !== 'file:'){
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(function(){}));
   }

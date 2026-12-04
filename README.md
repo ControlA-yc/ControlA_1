@@ -28,9 +28,10 @@
 |---|---|
 | `index.html` | 앱 틀 |
 | `js/data/school.js` | 교시 시간, 저장된 공지(오프라인용), 학식 운영 정보 |
-| `js/data/academic.js` | 학사일정 |
+| `js/data/academic.js` | 학사일정 예비 목록 (서버에서 못 받을 때) |
 | `functions/w/[[path]].js` | Cloudflare Pages용 `/w` 중계(프록시) |
 | `functions/w/api/sync/[[path]].js` | 기기 동기화 API (Cloudflare D1에 저장) |
+| `functions/w/api/academic.js` | 학사일정 API (학교 홈페이지 학사일정을 읽어 옴) |
 | `js/core.js` | 저장소, 공통 도구, 테마 |
 | `js/model.js` | 시간표·강의·개인 일정 데이터 |
 | `js/ui.js` | 화면 틀(사이드바/탭 바), 이동, 모달·시트, 토스트 |
@@ -53,7 +54,12 @@
 - `GET /w/api/notices?limit=20`, `GET /w/api/notices?q=…&searchKey=…&page=…`, `GET /w/api/notices/{번호}`
 - `GET /w/api/yc/meal?week=1&date=YYYYMMDD`
 - 알림: `/w/api/vapid-public-key`, `/w/api/subscribe`, `/w/api/unsubscribe`, `/w/api/preferences`
+- 학사일정: `GET /w/api/academic?month=YYYY-MM` (Cloudflare 함수가 학교 `scheduleList.do?schMonth=`를 읽어 그 학년도 전체를 돌려줌, 6시간 캐시)
 - 동기화: `POST /w/api/sync/create` `{ code, data }`(이미 있는 코드면 409), `GET /w/api/sync/{코드}`, `PUT /w/api/sync/{코드}` `{ data }`
+
+## 학사일정 자동 수집
+
+`functions/w/api/academic.js`가 학교 홈페이지 리스트형 학사일정(https://www.yc.ac.kr/www/scheduleList.do)을 오늘 달(`schMonth=YYYY-MM`)로 읽어 그 학년도(3월~다음 해 2월) 일정을 `{ d, t }` 목록으로 돌려줍니다. 따로 설정할 것은 없습니다. 앱은 6시간마다 새로 받고, 받지 못하면 마지막으로 받은 목록, 그것도 없으면 `js/data/academic.js`의 예비 목록을 씁니다. 학교 페이지 구조가 바뀌면 이 함수의 `parseSchedule`을 고쳐 주세요.
 
 ## 기기 동기화 설정 (Cloudflare D1)
 
