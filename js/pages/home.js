@@ -87,13 +87,13 @@ function mealHomeHTML(){
 function calendarHomeHTML(){
   const up = acadUpcoming(4);
   return '<div class="sec-head"><h2>학사일정</h2><button type="button" class="link" data-go="calendar">전체' + icon('chevronR', 'xs') + '</button></div>'
-    + (up.length ? '<div class="acad-list">' + up.map(acadRowHTML).join('') + '</div>' : '<p class="muted pad">남은 학사일정이 없어요.</p>');
+    + (up.length ? '<div class="acad-list">' + up.map(acadRowHTML).join('') + '</div>' : acadEmptyHTML('남은 학사일정이 없어요.'));
 }
 
 function noticesHomeHTML(){
   const list = noticeItems().slice(0, UI.desktop ? 6 : 4);
   return '<div class="sec-head"><h2>최근 공지</h2><button type="button" class="link" data-go="notices">전체' + icon('chevronR', 'xs') + '</button></div>'
-    + '<div class="notice-list compact">' + list.map(noticeRowHTML).join('') + '</div>';
+    + (list.length ? '<div class="notice-list compact">' + list.map(noticeRowHTML).join('') + '</div>' : noticeEmptyHTML());
 }
 
 PAGES.home = {

@@ -27,8 +27,8 @@
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 앱 틀 |
-| `js/data/school.js` | 교시 시간, 저장된 공지(오프라인용), 학식 운영 정보 |
-| `js/data/academic.js` | 학사일정 예비 목록 (서버에서 못 받을 때) |
+| `js/data/school.js` | 교시 시간, 요일, 학식 운영 정보, 학교 사이트 주소 (고정값) |
+| `js/data/academic.js` | 학사일정 상태 (서버에서 받은 목록을 담는 곳, 수기 목록 없음) |
 | `functions/w/[[path]].js` | Cloudflare Pages용 `/w` 중계(프록시) |
 | `functions/w/api/sync/[[path]].js` | 기기 동기화 API (Cloudflare D1에 저장) |
 | `functions/w/api/academic.js` | 학사일정 API (학교 홈페이지 학사일정을 읽어 옴) |
@@ -59,7 +59,7 @@
 
 ## 학사일정 자동 수집
 
-`functions/w/api/academic.js`가 학교 홈페이지 리스트형 학사일정(https://www.yc.ac.kr/www/scheduleList.do)을 오늘 달(`schMonth=YYYY-MM`)로 읽어 그 학년도(3월~다음 해 2월) 일정을 `{ d, t }` 목록으로 돌려줍니다. 따로 설정할 것은 없습니다. 앱은 6시간마다 새로 받고, 받지 못하면 마지막으로 받은 목록, 그것도 없으면 `js/data/academic.js`의 예비 목록을 씁니다. 학교 페이지 구조가 바뀌면 이 함수의 `parseSchedule`을 고쳐 주세요.
+`functions/w/api/academic.js`가 학교 홈페이지 리스트형 학사일정(https://www.yc.ac.kr/www/scheduleList.do)을 오늘 달(`schMonth=YYYY-MM`)로 읽어 그 학년도(3월~다음 해 2월) 일정을 `{ d, t }` 목록으로 돌려줍니다. 따로 설정할 것은 없습니다. 앱은 6시간마다 새로 받고, 받지 못하면 마지막으로 받은 목록, 그것도 없으면 "학사일정을 불러오지 못했어요" 안내와 다시 시도 버튼을 보여 줍니다. 공지도 서버에서 못 받으면 "공지를 불러오지 못했어요" 안내를 보여 줍니다. 학교 페이지 구조가 바뀌면 이 함수의 `parseSchedule`을 고쳐 주세요.
 
 ## 기기 동기화 설정 (Cloudflare D1)
 

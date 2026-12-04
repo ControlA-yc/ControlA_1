@@ -31,6 +31,15 @@ function noticeItems(){
   });
 }
 
+// 받은 공지가 없을 때: 불러오는 중 / 실패 안내
+function noticeEmptyHTML(){
+  if (NOTICE.loading || (!NOTICE.items && !NOTICE.error)) return '<div class="skeleton-list"><i></i><i></i><i></i></div>';
+  // 못 받으면 '불러오지 못했어요' 안내 (예비 목록 없음)
+  if (NOTICE.error) return emptyState('bell',
+    '공지를 불러오지 못했어요', '잠시 뒤 새로고침해 주세요.');
+  return emptyState('bell', '공지가 없어요', '');
+}
+
 function noticeKind(n){
   const k = n.kind || '';
   if (k === 'apply' || k === 'operation' || k === 'unknown') return k;
@@ -138,6 +147,7 @@ function noticeListHTML(){
   const list = state.noticeCat === '전체' ? items : state.noticeCat === '관심' ? items.filter(keywordHit) : items.filter(n => n.cat === state.noticeCat);
   let h = '<div class="chips scroll">' + cats.map(c => '<button type="button" class="chip' + (c === state.noticeCat ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>'
     + '<div class="list-meta"><span>' + noticeStatusHTML() + '</span><button type="button" class="icon-btn sm" id="nRefresh" aria-label="새로고침">' + icon('refresh', 'sm') + '</button></div>';
+  if (!items.length) return h + noticeEmptyHTML();
   if (!list.length) return h + emptyState('bell', state.noticeCat === '관심' ? '관심 키워드 공지가 없어요' : '공지가 없어요', state.noticeCat === '관심' ? '‘알림 설정’에서 관심 키워드를 골라 보세요.' : '');
   return h + '<div class="notice-list">' + list.map(noticeRowHTML).join('') + '</div>';
 }

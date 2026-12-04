@@ -1,5 +1,5 @@
 const APP_NAME = '연암 캠퍼스 라이프';
-const APP_VER = '1.0.4';
+const APP_VER = '1.0.5';
 const API_DEFAULT = '/w';
 
 const store = {

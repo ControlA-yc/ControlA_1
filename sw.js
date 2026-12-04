@@ -1,4 +1,4 @@
-const CACHE = 'yeonam-campus-life-1.0.4';
+const CACHE = 'yeonam-campus-life-1.0.5';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './css/base.css', './css/mobile.css', './css/desktop.css',

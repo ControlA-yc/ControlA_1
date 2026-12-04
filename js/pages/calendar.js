@@ -13,15 +13,30 @@ async function loadAcademic(force){
   const month = todayStr().slice(0, 7);
   if (c) acadUse(c);
   if (!force && c && c.month === month && Date.now() - c.at < ACAD_TTL) return;
-  if (location.protocol === 'file:') return;
+  if (location.protocol === 'file:'){ ACAD.error = !ACADEMIC.length; return; }
+  ACAD.loading = true; ACAD.error = false;
+  if (!ACADEMIC.length && (state.view === 'calendar' || state.view === 'home') && !$('#layer')) rerender();
+  let ok = false;
   try{
     const res = await fetch(API + '/api/academic?month=' + month, { cache:'no-store' });
     const d = await readJson(res);
-    if (!d || !d.ok || !Array.isArray(d.items) || !d.items.length) return;
-    const next = { at:Date.now(), month, items:d.items };
-    store.set(KEYS.academic, next);
-    if (acadUse(next) && (state.view === 'calendar' || state.view === 'home') && !$('#layer')) rerender();
+    if (d && d.ok && Array.isArray(d.items) && d.items.length){
+      const next = { at:Date.now(), month, items:d.items };
+      store.set(KEYS.academic, next);
+      ok = acadUse(next);
+    }
   }catch(e){}
+  ACAD.loading = false;
+  ACAD.error = !ok && !ACADEMIC.length;
+  if ((state.view === 'calendar' || state.view === 'home') && !$('#layer')) rerender();
+}
+
+// 받은 학사일정이 하나도 없을 때 보여 줄 안내
+function acadEmptyHTML(fallback){
+  if (ACADEMIC.length) return '<p class="muted pad">' + fallback + '</p>';
+  if (ACAD.loading) return '<p class="muted pad">학사일정을 불러오는 중이에요…</p>';
+  if (ACAD.error) return '<p class="muted pad">학사일정을 불러오지 못했어요. <button type="button" class="link" data-acad-retry>다시 시도</button></p>';
+  return '<p class="muted pad">' + fallback + '</p>';
 }
 
 function acadStart(a){ return a.d.split('~')[0]; }
@@ -107,10 +122,10 @@ PAGES.calendar = {
       + '<b>' + y + '년 ' + m + '월</b><button type="button" class="icon-btn" data-cal="1" aria-label="다음 달">' + icon('chevronR') + '</button>'
       + (ym !== ymdCompact(new Date()).slice(0, 6) ? '<button type="button" class="btn ghost sm" data-cal="0">이번 달</button>' : '') + '</div>';
     const monthEv = acadMonthList(ym);
-    const monthList = monthEv.length ? monthEv.map(acadRowHTML).join('') : '<p class="muted pad">이 달에는 등록된 학사일정이 없어요.</p>';
+    const monthList = monthEv.length ? monthEv.map(acadRowHTML).join('') : acadEmptyHTML('이 달에는 등록된 학사일정이 없어요.');
     const up = acadUpcoming(8);
-    const upList = up.length ? up.map(acadRowHTML).join('') : '<p class="muted pad">남은 학사일정이 없어요.</p>';
-    const src = '<p class="muted small acad-src">출처: ' + esc(ACADEMIC_SOURCE) + '. 바뀔 수 있으니 중요한 일정은 학교 공지를 함께 확인해 주세요.</p>';
+    const upList = up.length ? up.map(acadRowHTML).join('') : acadEmptyHTML('남은 학사일정이 없어요.');
+    const src = ACADEMIC_SOURCE ? '<p class="muted small acad-src">출처: ' + esc(ACADEMIC_SOURCE) + '. 바뀔 수 있으니 중요한 일정은 학교 공지를 함께 확인해 주세요.</p>' : '';
     if (UI.desktop){
       main.innerHTML = pageHead('학사일정', '학교 홈페이지 학사일정을 오늘 날짜 기준으로 받아 와요.')
         + '<div class="cal-layout"><section class="card">' + nav + acadMonthHTML(ym) + acadLegend() + '</section>'
@@ -129,3 +144,11 @@ PAGES.calendar = {
     }));
   }
 };
+
+// '다시 시도' (학사일정 페이지·홈 카드 공통)
+document.addEventListener('click', function(e){
+  const b = e.target.closest && e.target.closest('[data-acad-retry]');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  loadAcademic(true);
+});
